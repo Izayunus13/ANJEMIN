@@ -13,12 +13,13 @@ const bootStyles = template.match(/<style>([\s\S]*?)<\/style>/)?.[1] || '';
 export const metadata: Metadata = {
   title: 'ANJEMIN — Mager? ANJEMIN Aja!',
   description: 'Anjem, Anterin Barang, Jastip, dan Lapak dalam satu tempat.',
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: { url: '/favicon.svg?v=helmet-a-1', type: 'image/svg+xml', sizes: 'any' } },
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
   themeColor: '#f9f6ff',
 };
 

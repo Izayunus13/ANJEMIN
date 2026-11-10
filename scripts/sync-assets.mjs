@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'public');
 fs.mkdirSync(path.join(output, 'legacy'), { recursive: true });
-for (const name of ['app.js', 'location-picker.js']) {
+for (const name of ['app.js', 'location-picker.js', 'hero-motion.js', 'hero-scenes.js', 'y2k-ornaments.js', 'visual-performance.js']) {
   fs.copyFileSync(path.join(root, 'client', name), path.join(output, 'legacy', name));
 }
 fs.copyFileSync(path.join(root, 'client/favicon.svg'), path.join(output, 'favicon.svg'));

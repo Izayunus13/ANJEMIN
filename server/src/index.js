@@ -1,3 +1,4 @@
+import {reverseGeocode} from './reverse-geocode.js';
 import {driverBalance,driverWithdrawals,withdrawDriverSimulation} from './driver-withdrawals.js';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -596,6 +597,11 @@ route('GET',/^\/api\/driver\/stream$/,async(req,res)=>{
  const item={userId:u.id,res};subscribers.add(item);
  const keepalive=setInterval(()=>{if(!res.destroyed)res.write(': ping\n\n');},20000);
  req.on('close',()=>{clearInterval(keepalive);subscribers.delete(item);});
+});
+route('GET',/^\/api\/maps\/reverse$/,async(req,res)=>{
+ const user=requireUser(req);rateLimit('reverse-map-'+user.id,30,60);
+ const params=new URL(req.url,'http://localhost').searchParams;
+ send(res,await reverseGeocode(params.get('lat'),params.get('lng')));
 });
 route('GET',/^\/api\/places$/,async(req,res)=>{
  const u=requireUser(req),url=new URL(req.url,'http://localhost'),query=limited(url.searchParams.get('q'),2,100,'Kata pencarian');
