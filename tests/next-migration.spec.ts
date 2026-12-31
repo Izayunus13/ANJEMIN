@@ -15,13 +15,45 @@ test('ANJEMIN boots in Next.js, preserves icons, theme, and signup interaction',
   await page.locator('[data-auth-tab="signup"]').first().click();
   await expect(page.locator('#signup-form')).toBeVisible();
   await page.getByRole('button', { name: 'Tutup', exact: true }).click();
-  await page.getByRole('button', { name: 'Buang perubahan', exact: true }).click();
   await page.getByRole('button', { name: 'Ganti tema', exact: true }).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await page.reload();
   await expect(page.locator('#login-form')).toBeVisible();
   await expect(page.locator('html')).toHaveClass(/dark/);
   expect(errors).toEqual([]);
+});
+
+test('closing a popup asks for confirmation only after something was entered', async ({ page }) => {
+  const close = page.getByRole('button', { name: 'Tutup', exact: true });
+  const confirmation = page.getByRole('alertdialog');
+  await page.goto('/');
+  await expect(page.locator('#login-form')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#login-form')).toHaveCount(0);
+  await expect(confirmation).toHaveCount(0);
+
+  await page.reload();
+  await page.locator('[data-auth-tab="signup"]').first().click();
+  const name = page.locator('#signup-form [name="full_name"]');
+  await name.fill('Iza');
+  await page.locator('#signup-form .role-switch label', { hasText: 'Penganjem' }).click();
+  await expect(page.locator('#driver-rules-title')).toBeVisible();
+  await close.click();
+  await expect(confirmation).toBeVisible();
+  await page.getByRole('button', { name: 'Lanjut mengisi', exact: true }).click();
+  await expect(name).toHaveValue('Iza');
+
+  // Switching tabs clears the form, so there is nothing left to confirm.
+  await page.locator('[data-auth-tab="login"]').first().click();
+  await close.click();
+  await expect(page.locator('#login-form')).toHaveCount(0);
+  await expect(confirmation).toHaveCount(0);
+
+  await page.reload();
+  await page.locator('#login-form [name="identifier"]').fill('iza');
+  await close.click();
+  await page.getByRole('button', { name: 'Buang perubahan', exact: true }).click();
+  await expect(page.locator('#login-form')).toHaveCount(0);
 });
 
 test('legacy API adapter keeps streamed JSON parsing and authentication errors', async ({ request }) => {
