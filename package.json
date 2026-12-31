@@ -7,6 +7,7 @@
   "scripts": {
     "start": "next start",
     "dev": "next dev --webpack",
+    "demo": "node scripts/demo.mjs",
     "check": "node --check server/src/index.js && node --check server/src/reverse-geocode.js && node --check client/app.js && node --check client/location-picker.js && node --check client/hero-motion.js && node --check client/hero-scenes.js && node --check client/y2k-ornaments.js && node --check client/visual-performance.js && node --check scripts/sync-assets.mjs && tsc --noEmit",
     "test": "node --test server/tests/*.test.js",
     "assets": "node scripts/sync-assets.mjs",
