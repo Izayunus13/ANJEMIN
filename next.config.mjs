@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Keep the Next.js badge out of demo recordings (npm run demo).
+  devIndicators: process.env.ANJEMIN_DEMO ? false : undefined,
   serverExternalPackages: ['@anjemin/legacy-api', 'pg'],
   outputFileTracingExcludes: {
     '/*': ['./server/data/**/*', './server/uploads/**/*', './.env', './.env.*', './.git/**/*', './node_modules/@electric-sql/pglite/**/*'],
