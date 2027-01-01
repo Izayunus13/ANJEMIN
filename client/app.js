@@ -203,10 +203,12 @@ function discardModalChanges(){
  if(state.modal?.which==='auth')clearSignupOtpState();
  closeModal();
 }
+// A flag survives form re-renders. A saved password filled in by the browser is not user input.
+document.addEventListener('input',event=>{if(state.modal&&event.target.closest('#modal-root')&&!event.target.matches('#login-form :-webkit-autofill'))state.modal.dirty=true;});
 async function requestCloseModal(){
  if(!state.modal||activeConfirmation)return;
  const hasForm=!!$('#modal-root')?.querySelector('form');
- if(hasForm){
+ if(hasForm&&state.modal.dirty){
   const discard=await confirmAction({title:'Batalkan pengisian?',message:'Data yang belum disimpan akan hilang. Kamu masih bisa kembali dan melanjutkan pengisian.',confirmLabel:'Buang perubahan',cancelLabel:'Lanjut mengisi',danger:true});
   if(discard&&state.modal)discardModalChanges();return;
  }
@@ -570,7 +572,7 @@ document.addEventListener('click',async event=>{
  if(b.tagName==='A')event.preventDefault();const d=b.dataset;
  try{
  if(d.action==='scrim'&&event.target===b){await requestCloseModal();return;}if(d.action==='close-modal'){await requestCloseModal();return;}
- if(d.authTab){if(d.authTab!==state.authTab)clearSignupOtpState();state.authTab=d.authTab;renderAuthModal();return;}
+ if(d.authTab){if(d.authTab!==state.authTab)clearSignupOtpState();state.authTab=d.authTab;if(state.modal)state.modal.dirty=false;renderAuthModal();return;}
  if('marketMenu' in d){
   if(state.page!=='market'){state.marketMenuOpen=true;go('market',{keepSidebar:true});}
   else {state.marketMenuOpen=!state.marketMenuOpen;b.setAttribute('aria-expanded',String(state.marketMenuOpen));const submenu=$('#market-submenu');if(submenu){submenu.classList.toggle('is-open',state.marketMenuOpen);submenu.inert=!state.marketMenuOpen;submenu.setAttribute('aria-hidden',String(!state.marketMenuOpen));}}
@@ -757,7 +759,7 @@ async function sendOrderMessage(form){
   const payload={body};if(file){payload.media=await orderChatFile64(file);payload.request_id=m.mediaRequestId||(m.mediaRequestId=crypto.randomUUID());}
   if(state.modal!==m||state.user?.id!==owner)return;
   const result=await post(`/api/orders/${form.elements.order_id.value}/messages`,payload);if(state.modal!==m)return;
-  form.elements.body.value='';m.draftText='';m.mediaUsage=result.media_usage;
+  form.elements.body.value='';m.draftText='';m.dirty=false;m.mediaUsage=result.media_usage;
   releaseOrderChatAttachment(m);$('#order-chat-media-picker').value='';paintOrderChatAttachment(m);m.chatPinned=true;
   await m.refreshOrderChat();
  }catch(e){if(state.modal===m)m.refreshOrderChat();throw e;}
