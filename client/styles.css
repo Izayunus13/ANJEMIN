@@ -745,17 +745,17 @@ html.app-revealing #app,html.app-revealing #modal-root,html.app-revealing #toast
 
 
 /* The phone body is a 3D render with a transparent screen opening. The live screen sits behind it, skewed to the render's camera. */
-.phone-float{position:absolute;right:-34px;top:16px;width:270px;aspect-ratio:754/840;z-index:3;animation:hero-phone-float 6.5s ease-in-out infinite}
+.phone-float{position:absolute;right:-20px;top:16px;width:185px;aspect-ratio:465/840;z-index:3;animation:hero-phone-float 6.5s ease-in-out infinite}
 .phone-ui{position:relative;width:100%;height:100%;transform:perspective(850px) translate3d(var(--drift-x),var(--drift-y),0) rotateX(var(--tilt-x)) rotateY(var(--tilt-y))}
-.phone-screen{position:absolute;left:3.698%;top:2.238%;width:56.992%;aspect-ratio:.46408;border-radius:14.2%/6.6%;overflow:hidden;background:#faf7ff;transform:matrix(.84313,0,.34293,.77024,0,0);transform-origin:0 0}
+.phone-screen{position:absolute;left:17.645%;top:6.019%;width:73.424%;aspect-ratio:.46403;border-radius:14.7%/6.8%;overflow:hidden;background:#faf7ff;transform:matrix(.85832,-.08043,-.08335,.95267,0,0);transform-origin:0 0}
 .phone-journey{display:block;width:100%;height:100%}
 .phone-body{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .phone-glare,.phone-sheen{position:absolute;pointer-events:none}
 .phone-glare{inset:0;background:radial-gradient(ellipse at var(--light-x) var(--light-y),#fff9,transparent 58%),linear-gradient(118deg,#ffffff70,#ffffff14 34%,transparent 35%,transparent 72%,#b79bdf2e)}
 .phone-sheen{inset:-55%;background:linear-gradient(112deg,transparent 38%,#fff0 43%,#fffc 49%,#fff3 53%,transparent 59%);opacity:.42;animation:hero-polish-pass 8.2s ease-in-out -3s infinite}
-@media(min-width:1025px){.phone-float{width:clamp(215px,min(21vw,39svh),275px);right:-44px;top:clamp(10px,3svh,30px)}}
-@media(min-width:761px) and (max-width:1024px){.phone-float{width:24vw;right:-14px;top:-104px}}
-@media(max-width:760px){.phone-float{width:38%;right:-6%;top:-2%}.hero-rider-backdrop .rider-wrap{right:12%}}
+@media(min-width:1025px){.phone-float{width:clamp(145px,min(14.5vw,25svh),190px);right:-20px;top:clamp(8px,2.5svh,24px)}}
+@media(min-width:761px) and (max-width:1024px){.phone-float{width:15vw;right:-14px;top:-102px}}
+@media(max-width:760px){.phone-float{width:29%;right:-6%;top:-5%}.hero-rider-backdrop .rider-wrap{right:12%}}
 @media(prefers-reduced-motion:reduce){.phone-float{animation:none}.phone-sheen{display:none}.phone-ui{transform:none}}
 
 
