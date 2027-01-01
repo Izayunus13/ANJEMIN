@@ -56,6 +56,15 @@ test('closing a popup asks for confirmation only after something was entered', a
   await expect(page.locator('#login-form')).toHaveCount(0);
 });
 
+test('the sign-up popup can be closed on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('[data-auth-tab="signup"]').first().click();
+  await expect(page.locator('#signup-form')).toBeVisible();
+  await page.getByRole('button', { name: 'Tutup', exact: true }).click({ timeout: 5000 });
+  await expect(page.locator('#signup-form')).toHaveCount(0);
+});
+
 test('legacy API adapter keeps streamed JSON parsing and authentication errors', async ({ request }) => {
   const config = await request.get('/api/config');
   expect(config.status()).toBe(200);

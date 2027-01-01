@@ -763,8 +763,8 @@ html.app-revealing #app,html.app-revealing #modal-root,html.app-revealing #toast
 .hero .world-architecture-city{transform:translateX(-50%) scale(1.18) translateY(7%);transform-origin:50% 100%}
 
 
-/* Keep the header above decoration and application overlays, with an opaque surface. */
-.site-head{z-index:120;background:var(--surface)}
+/* Keep the header above decoration (75) but below popups (80), so it never covers their close button. */
+.site-head{z-index:76;background:var(--surface)}
 
 
 /* Password confirmation feedback follows the shared light and dark theme colors. */
